@@ -1,0 +1,30 @@
+name: Bouclier de Production
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verifier:
+    name: Linter + Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: |
+          pip install flake8 pytest
+
+      - name: Linter (flake8)
+        run: flake8 app.py test_app.py --max-line-length=88
+
+      - name: Tests unitaires (pytest)
+        run: pytest test_app.py -v
