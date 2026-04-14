@@ -8,5 +8,5 @@ def calculer_prix_panier(articles):
 def verifier_age(age):
     """Vérifie si un utilisateur est majeur."""
     if not isinstance(age, int):
-        raise TypeError("age doit être un entier Abdoulfatah")
+        raise TypeError("age doit être un entier")
     return age >= 18
